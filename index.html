@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sunflower | Apology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6 0%, #fff5f5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.3),
+                rgba(255, 255, 255, 0.3) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            animation: patternMove 20s linear infinite;
+            z-index: 0;
+        }
+        
+        @keyframes patternMove {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-100px) translateY(-100px); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bear-container {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .bear {
+            width: 150px;
+            height: 150px;
+            background: #4a3c2e;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            position: relative;
+            animation: bearBounce 3s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .bear::before {
+            content: '🐻';
+            position: absolute;
+            font-size: 80px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: bearWink 2s ease-in-out infinite;
+        }
+        
+        .bear.happy {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            animation: bearHappy 2s ease-in-out infinite;
+        }
+        
+        .bear.happy::before {
+            animation: bearPop 1s ease-in-out infinite;
+        }
+        
+        .bear.tapped {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+        
+        @keyframes bearBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes bearWink {
+            0%, 100% { transform: translate(-50%, -50%); }
+            50% { transform: translate(-50%, -50%) rotate(10deg); }
+        }
+        
+        @keyframes bearHappy {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(5deg); }
+            50% { transform: translateY(-20px) rotate(-5deg); }
+            75% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        @keyframes bearPop {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #d63031;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .bear-instruction {
+            margin: 1rem 0 2rem;
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+            animation: fadeIn 1s ease-out 2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        .accept-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .accept-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transition: 0.5s;
+        }
+        
+        .accept-btn:hover::before {
+            left: 100%;
+        }
+        
+        .accept-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.8);
+            background: linear-gradient(45deg, #ff5252, #ffb300);
+        }
+        
+        .accept-btn:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .success-message {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: linear-gradient(45deg, #6bcf7f, #4ecdc4);
+            color: white;
+            border-radius: 15px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .floating-bear {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 15s linear infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes float {
+            to { transform: translateY(-100vh) rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .bear { width: 120px; height: 120px; }
+            .bear::before { font-size: 60px; }
+            .message { font-size: 1rem; }
+            .bear-instruction { font-size: 0.8rem; }
+            .accept-btn { padding: 0.8rem 2rem; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bear-container">
+        <div class="bear" onclick="bearTapped()"></div>
+    </div>
+    
+    <div class="container">
+        <h1>Hi My Sunflower! 🌻</h1>
+        
+        <div class="message">
+            <p>I've been thinking about my mistake, and I want to make this right.</p>
+            <p>I completely regret how I accidentally read your message wrong.</p>
+            <p>It was completely my fault, and I promise to be more careful next time.</p>
+            <p>Let me start over: Can you forgive me for that mistake?</p>
+        </div>
+        
+        <div class="bear-instruction">
+            <p>💬 Click on the bear for random sweet messages!</p>
+        </div>
+        
+        <button class="accept-btn" onclick="acceptApology()">Click here to accept my apology</button>
+        
+        <div class="success-message" id="successMessage">
+            Oh Sunflower! Thank you for accepting my apology! 💖
+        </div>
+    </div>
+    
+    <script>
+        function bearTapped() {
+            const bear = document.querySelector('.bear');
+            bear.classList.add('tapped');
+            setTimeout(() => bear.classList.remove('tapped'), 300);
+            
+            const sweetMessages = [
+                'I\'m so so sooo sorryy fatty Reeejjj',
+                'Please don\'t ignore me like this my cutie',
+                'I will give you chocolate if you accept my apology',
+                'If you liked this website you can send me a cute mirror selfie as well',
+                'You are THE most important person in my life and i don\'t want you to be upset because of me',
+                'Pleaseeee accept my apology so that i can take you out every weekend',
+                'Oh! So cute!',
+                'Almost there!',
+                'Your forgiveness means everything! 💖'
+            ];
+            alert(sweetMessages[Math.floor(Math.random() * sweetMessages.length)]);
+        }
+        
+        function acceptApology() {
+            const btn = document.querySelector('.accept-btn');
+            const successMsg = document.getElementById('successMessage');
+            const bear = document.querySelector('.bear');
+            const bearInstruction = document.querySelector('.bear-instruction');
+            
+            btn.textContent = 'Thank you for accepting!';
+            btn.style.background = 'linear-gradient(45deg, #6bcf7f, #4ecdc4)';
+            btn.style.animation = 'none';
+            
+            setTimeout(() => {
+                btn.style.display = 'none';
+                bearInstruction.style.display = 'none';
+                successMsg.classList.add('show');
+                
+                bear.classList.add('happy');
+                
+                createFloatingBears();
+            }, 2000);
+        }
+        
+        function createFloatingBears() {
+            const container = document.body;
+            
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const bear = document.createElement('div');
+                    bear.className = 'floating-bear';
+                    bear.style.left = Math.random() * 100 + 'vw';
+                    bear.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    bear.style.animationDelay = (Math.random() * 5) + 's';
+                    bear.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    bear.style.opacity = Math.random() * 0.8 + 0.2;
+                    
+                    const emojis = ['🐻', '🌻', '💖', '😊', '✨'];
+                    bear.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    container.appendChild(bear);
+                    
+                    setTimeout(() => bear.remove(), 15000);
+                }, i * 300);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const bear = document.querySelector('.bear');
+                bear.style.animation = 'none';
+                bear.style.animation = 'bearHappy 2s ease-in-out infinite';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
